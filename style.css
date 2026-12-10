@@ -111,14 +111,29 @@ nav ul li a {
 .gallery-container {
 	--gap: 10px;
 	display: grid;
-	gap: var(--gap);
+	gap: clamp(2.5rem, 6vw, 5rem);
 	max-width: 1200px;
 	margin: 0 auto;
 	padding: var(--gap);
 }
 
+.gallery-section {
+	min-width: 0;
+}
+
+.gallery-section h2 {
+	margin: 0 0 clamp(0.75rem, 2vw, 1.25rem);
+	font-size: clamp(1.5rem, 3vw, 2.25rem);
+	font-weight: 500;
+	line-height: 1.15;
+}
+
+.gallery-row + .gallery-row {
+	margin-top: var(--gap);
+}
+
 .gallery-row {
-	--preferred-height: 28%;
+	--preferred-height: 27%;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: flex-start;
@@ -139,8 +154,9 @@ nav ul li a {
 	--preferred-height: 16%;
 }
 
-#kareem-christina-wedding {
-	--preferred-height: 40%;
+.gallery-row > img:only-child {
+	flex: none;
+	width: min(100%, 32rem);
 }
 
 #dubai-basketball,
@@ -153,17 +169,15 @@ nav ul li a {
 }
 
 @media (max-width: 900px) {
-	.gallery-row {
-		--preferred-height: 34%;
-	}
-
 	#dubai-basketball {
 		--preferred-height: 25%;
 	}
 }
 
 @media (max-width: 600px) {
-	.gallery-row > img {
+	.gallery-row > img,
+	.gallery-row > img:only-child {
 		flex: 0 0 100%;
+		width: 100%;
 	}
 }
